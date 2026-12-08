@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Bible AI & Web Development — Open-Source Directory</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-stone-200/80 dark:border-slate-800 bg-stone-50/90 dark:bg-slate-950/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white font-mono text-sm font-bold">B</span>
+        <div class="truncate">
+          <span class="font-semibold tracking-tight text-sm sm:text-base">Awesome Bible AI &amp; Web Dev</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <button type="button" data-tab="catalog" class="tab-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Catalog</button>
+        <button type="button" data-tab="patterns" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-stone-200/70 dark:text-slate-300 dark:hover:bg-slate-800">AI Patterns</button>
+        <button type="button" data-tab="developers" class="tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-stone-200/70 dark:text-slate-300 dark:hover:bg-slate-800">Developers</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="stackBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 text-xs sm:text-sm font-medium hover:bg-stone-100 dark:hover:bg-slate-800 transition">
+          <span>My Stack</span>
+          <span id="stackCount" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold">0</span>
+        </button>
+        <button type="button" id="themeToggle" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-stone-300 dark:border-slate-700 hover:bg-stone-100 dark:hover:bg-slate-800 transition text-sm">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Bar -->
+    <div class="md:hidden flex border-t border-stone-200 dark:border-slate-800 px-4 py-1.5 gap-2 overflow-x-auto no-scrollbar text-xs font-medium">
+      <button type="button" data-tab="catalog" class="tab-btn px-3 py-1 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 whitespace-nowrap">Catalog</button>
+      <button type="button" data-tab="patterns" class="tab-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-300 whitespace-nowrap">AI Patterns</button>
+      <button type="button" data-tab="developers" class="tab-btn px-3 py-1 rounded-md text-slate-600 dark:text-slate-300 whitespace-nowrap">Developers</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- Hero -->
+    <section class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 text-xs font-medium mb-3">
+        <span>Open-Source Grounding for Biblical AI &amp; Web Apps</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">
+        Deterministic Bible Data, MCP Servers &amp; Dev Tools
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 max-w-3xl text-sm sm:text-base leading-relaxed">
+        General-purpose LLMs frequently hallucinate verse references and misparse Hebrew or Greek morphology. Explore verified open-source corpora, syntax trees, atlases, MCP servers, and web workbenches ready for RAG, agents, and modern apps.
+      </p>
+    </section>
+
+    <!-- VIEW: CATALOG -->
+    <section id="view-catalog" class="space-y-6">
+      <!-- Search & Format Filter -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <input id="searchInput" type="search" placeholder="Search repos, lexicons, MCP servers, formats (e.g. SQLite, Hebrew, FHL)..." class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <select id="formatFilter" class="px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Formats / Stacks</option>
+          <option value="MCP">MCP</option>
+          <option value="SQLite">SQLite</option>
+          <option value="TSV">TSV</option>
+          <option value="XML">XML</option>
+          <option value="JSON">JSON</option>
+          <option value="TypeScript">TypeScript</option>
+          <option value="Python">Python</option>
+          <option value="Rust">Rust</option>
+        </select>
+        <button type="button" id="resetFilters" class="px-4 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 text-sm font-medium hover:bg-stone-100 dark:hover:bg-slate-800 transition">Reset</button>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <span id="resultsCount">Showing 0 projects</span>
+        <span class="font-mono text-xs">CC0-1.0 Curated Index</span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW: AI PATTERNS -->
+    <section id="view-patterns" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="p-6 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Pattern 01</div>
+          <h2 class="text-lg font-semibold mb-2">Deterministic Tooling First, LLM Synthesis Second</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+            Never ask an LLM to recall Greek/Hebrew parsing or verse text from weights. Expose <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">OpenGNT</code>, <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">morphhb</code>, <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">STEPBible-Data</code>, or <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">FHL-MCP-Server</code> via SQLite/DuckDB or MCP, then synthesize over retrieved rows.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Pattern 02</div>
+          <h2 class="text-lg font-semibold mb-2">Syntax &amp; Semantic Role Grounding</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+            For exegesis assistants, prefer <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Clear-Bible/macula-greek</code> and <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">macula-hebrew</code> TSV/LOWFAT trees over plain verse text—they encode clause boundaries, semantic roles (Agent/Patient), and Louw-Nida/SDBH domains.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Pattern 03</div>
+          <h2 class="text-lg font-semibold mb-2">Graph RAG for Intertextuality</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+            Combine <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">trekhleb/bible-cross-references</code> (344,799 edges) with <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">GeiserX/biblical-atlas-mcp</code> entity records to answer multi-hop theological, historical, and geographical queries with verifiable citations.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Pattern 04</div>
+          <h2 class="text-lg font-semibold mb-2">License Hygiene Before Shipping</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+            Most scholarly corpora use <strong>CC BY 4.0</strong> or <strong>CC BY-SA 4.0</strong> (requiring attribution, and share-alike on derivative datasets), whereas code engines like <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">scriptureworks</code> use <strong>MIT</strong>. Keep raw data attribution intact in <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">ATTRIBUTIONS.md</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW: DEVELOPERS -->
+    <section id="view-developers" class="hidden space-y-6">
+      <div id="developersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- My Stack Drawer Modal -->
+  <div id="stackModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-xl">
+      <div class="px-5 py-4 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-semibold text-base">My Selected AI Bible Stack</h2>
+        <button type="button" id="closeStackModal" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-slate-800 text-sm">✕</button>
+      </div>
+      <div id="stackList" class="p-5 overflow-y-auto space-y-3 flex-1 text-sm"></div>
+      <div class="px-5 py-4 border-t border-stone-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="clearStackBtn" class="px-3 py-2 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">Clear All</button>
+        <div class="flex gap-2">
+          <button type="button" id="copyMarkdownBtn" class="px-3.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 text-xs font-medium hover:bg-stone-100 dark:hover:bg-slate-800">Copy Markdown</button>
+          <button type="button" id="downloadJsonBtn" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700">Export JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <footer class="border-t border-stone-200 dark:border-slate-800 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Awesome Bible AI &amp; Web Development · Static GitHub Pages Ready</span>
+      <span>Verify individual repository licenses before commercial redistribution</span>
+    </div>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'All' },
+      { id: 'linguistic-corpora', label: 'Linguistic Corpora' },
+      { id: 'jewish-texts', label: 'Jewish Texts' },
+      { id: 'graphs-and-atlases', label: 'Graphs & Atlases' },
+      { id: 'ai-and-mcp', label: 'AI & MCP' },
+      { id: 'apps-and-libraries', label: 'Apps & Libraries' },
+      { id: 'meta-catalogs', label: 'Meta-Catalogs' }
+    ];
+
+    const PROJECTS = [
+      {
+        name: "openscriptures/morphhb",
+        url: "https://github.com/openscriptures/morphhb",
+        category: "linguistic-corpora",
+        formats: ["XML", "JavaScript"],
+        license: "Public Domain / CC BY 4.0",
+        ai_use_case: "Open Scriptures Hebrew Bible (OSHB): WLC text with lemma & morphology parsing for deterministic Hebrew lookup."
+      },
+      {
+        name: "eliranwong/OpenGNT",
+        url: "https://github.com/eliranwong/OpenGNT",
+        category: "linguistic-corpora",
+        formats: ["CSV", "SQLite"],
+        license: "CC BY-SA 4.0",
+        ai_use_case: "NA28/NA27-equivalent Greek NT with morphology, Strong's numbers, clause, and discourse annotations."
+      },
+      {
+        name: "eliranwong/OpenHebrewBible",
+        url: "https://github.com/eliranwong/OpenHebrewBible",
+        category: "linguistic-corpora",
+        formats: ["TSV", "SQLite"],
+        license: "CC BY-SA 4.0",
+        ai_use_case: "Aligns BHS with WLC, ETCBC BHSA annotations, and translations including CUV, BSB, and KJV."
+      },
+      {
+        name: "eliranwong/BHS-morphology",
+        url: "https://github.com/eliranwong/BHS-morphology",
+        category: "linguistic-corpora",
+        formats: ["Structured Text", "SQLite"],
+        license: "CC BY-SA 4.0",
+        ai_use_case: "BHS / ETCBC Hebrew morphological dictionary dataset."
+      },
+      {
+        name: "eliranwong/unabridged-BDB-Hebrew-lexicon",
+        url: "https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon",
+        category: "linguistic-corpora",
+        formats: ["Structured Data"],
+        license: "Open / Public Domain base",
+        ai_use_case: "Unabridged Brown-Driver-Briggs Hebrew and English Lexicon for lexical RAG and agent tools."
+      },
+      {
+        name: "STEPBible/STEPBible-Data",
+        url: "https://github.com/STEPBible/STEPBible-Data",
+        category: "linguistic-corpora",
+        formats: ["TSV", "TXT"],
+        license: "CC BY 4.0",
+        ai_use_case: "Tyndale House Cambridge curated Hebrew/Greek lexicons, morphology, variants, and TIPNR proper nouns."
+      },
+      {
+        name: "Clear-Bible/macula-greek",
+        url: "https://github.com/Clear-Bible/macula-greek",
+        category: "linguistic-corpora",
+        formats: ["XML", "TSV"],
+        license: "CC BY 4.0",
+        ai_use_case: "Nestle 1904 & SBLGNT syntax trees, UBS semantic domains, semantic roles, and participant referents."
+      },
+      {
+        name: "Clear-Bible/macula-hebrew",
+        url: "https://github.com/Clear-Bible/macula-hebrew",
+        category: "linguistic-corpora",
+        formats: ["XML", "TSV"],
+        license: "CC BY 4.0",
+        ai_use_case: "WLC + OSHB morphology + Groves syntax trees + UBS SDBH word senses & semantic roles."
+      },
+      {
+        name: "morphgnt/sblgnt",
+        url: "https://github.com/morphgnt/sblgnt",
+        category: "linguistic-corpora",
+        formats: ["TXT", "Python"],
+        license: "CC BY-SA 3.0",
+        ai_use_case: "Morphologically parsed SBL Greek New Testament."
+      },
+      {
+        name: "unfoldingWord",
+        url: "https://github.com/unfoldingWord",
+        category: "linguistic-corpora",
+        formats: ["USFM", "JSON", "TSV"],
+        license: "CC BY-SA 4.0",
+        ai_use_case: "Open-licensed translation resources, literal/simplified texts, and alignment tools."
+      },
+      {
+        name: "Sefaria",
+        url: "https://github.com/Sefaria",
+        category: "jewish-texts",
+        formats: ["JSON", "TXT"],
+        license: "Open / Various per text",
+        ai_use_case: "Sefaria-Project & Sefaria-Export (~26 GB of Tanakh, Talmud, Midrash, and rabbinic commentaries via GCS)."
+      },
+      {
+        name: "mitkin89/Safran",
+        url: "https://github.com/mitkin89/Safran",
+        category: "jewish-texts",
+        formats: ["Desktop App", "Offline Data"],
+        license: "Open Source",
+        ai_use_case: "Cross-platform offline library for Tanakh, Talmud, Midrash, German translations, dictionaries, and maps."
+      },
+      {
+        name: "trekhleb/bible-cross-references",
+        url: "https://github.com/trekhleb/bible-cross-references",
+        category: "graphs-and-atlases",
+        formats: ["TypeScript", "JSON"],
+        license: "Open Source",
+        ai_use_case: "Interactive visualization of 344,799 Bible cross-references for graph RAG and intertextual study."
+      },
+      {
+        name: "GeiserX/biblical-atlas",
+        url: "https://github.com/GeiserX/biblical-atlas",
+        category: "graphs-and-atlases",
+        formats: ["Web", "Structured Data"],
+        license: "Open Source",
+        ai_use_case: "Source-linked biblical atlas and historical timeline covering people, places, events, and reigns."
+      },
+      {
+        name: "donjmilligan/flare-bible-study",
+        url: "https://github.com/donjmilligan/flare-bible-study",
+        category: "graphs-and-atlases",
+        formats: ["JavaScript", "D3.js", "SQL"],
+        license: "Open Source",
+        ai_use_case: "Interactive Bible cross-reference charts built with D3.js and SQL-backed translations."
+      },
+      {
+        name: "ytssamuel/FHL-MCP-Server",
+        url: "https://github.com/ytssamuel/FHL-MCP-Server",
+        category: "ai-and-mcp",
+        formats: ["MCP"],
+        license: "Open Source",
+        ai_use_case: "FHL Bible MCP Server connecting AI agents to the Faith Hope Love (信望愛) Chinese & multilingual database."
+      },
+      {
+        name: "eliranwong/biblemate-agentic-workspace",
+        url: "https://github.com/eliranwong/biblemate-agentic-workspace",
+        category: "ai-and-mcp",
+        formats: ["Python", "Agent Skills"],
+        license: "Open Source",
+        ai_use_case: "Agentic workspace combining UniqueBible/BibleMate data with skills for Claude Code, Cursor, and Gemini."
+      },
+      {
+        name: "GeiserX/biblical-atlas-mcp",
+        url: "https://github.com/GeiserX/biblical-atlas-mcp",
+        category: "ai-and-mcp",
+        formats: ["Go", "MCP"],
+        license: "Open Source",
+        ai_use_case: "Go-based MCP server exposing 9 read-only tools for biblical people, places, events, and timelines."
+      },
+      {
+        name: "AdbC99/ai-bible",
+        url: "https://github.com/AdbC99/ai-bible",
+        category: "ai-and-mcp",
+        formats: ["Node.js", "MCP", "Docker"],
+        license: "GPL-3.0",
+        ai_use_case: "MCP server and Dockerized OpenAI-compatible wrapper (mcpo) for deterministic lookup with local LLMs."
+      },
+      {
+        name: "Trevato/bible-mcp",
+        url: "https://github.com/Trevato/bible-mcp",
+        category: "ai-and-mcp",
+        formats: ["MCP"],
+        license: "Open Source",
+        ai_use_case: "Lightweight MCP server exposing Bible verses and chapters as LLM resources."
+      },
+      {
+        name: "OragantiSagar041/RAG_2_Christian_AI_Bot",
+        url: "https://github.com/OragantiSagar041/RAG_2_Christian_AI_Bot",
+        category: "ai-and-mcp",
+        formats: ["Python", "ChromaDB"],
+        license: "Open Source",
+        ai_use_case: "Scripture RAG pipeline featuring a post-generation Verse Verification Engine and intent routing."
+      },
+      {
+        name: "ryderwishart/scriptureworks",
+        url: "https://github.com/ryderwishart/scriptureworks",
+        category: "apps-and-libraries",
+        formats: ["Web PWA", "Desktop"],
+        license: "MIT",
+        ai_use_case: "Offline-first tribute to BibleWorks bundling 19 .spack packs (N1904, WLC, LXX, MACULA, BDB, IIIF)."
+      },
+      {
+        name: "placek/deepbible",
+        url: "https://github.com/placek/deepbible",
+        category: "apps-and-libraries",
+        formats: ["PureScript", "PostgreSQL"],
+        license: "Open Source",
+        ai_use_case: "Multilingual Bible workspace with side-by-side pericope layout, Markdown notes, and semantic search."
+      },
+      {
+        name: "smontlouis/bible-strong",
+        url: "https://github.com/smontlouis/bible-strong",
+        category: "apps-and-libraries",
+        formats: ["TypeScript"],
+        license: "Open Source",
+        ai_use_case: "Cross-platform Bible study app integrating Strong's concordance, lexicons, and multiple translations."
+      },
+      {
+        name: "machshev/haqor-core",
+        url: "https://github.com/machshev/haqor-core",
+        category: "apps-and-libraries",
+        formats: ["Rust"],
+        license: "Open Source",
+        ai_use_case: "DB-free Hebrew morphology parsing and vendored OSHB + STEPBible TAHOT glosses."
+      },
+      {
+        name: "STEPBible",
+        url: "https://github.com/STEPBible",
+        category: "apps-and-libraries",
+        formats: ["C++", "TypeScript"],
+        license: "BSD-3-Clause / Open",
+        ai_use_case: "Includes step (C++), BibleEngine (TypeScript library for JS Bible apps), and stepmobile."
+      },
+      {
+        name: "ezra-bible-app/ezra-bible-app",
+        url: "https://github.com/ezra-bible-app/ezra-bible-app",
+        category: "apps-and-libraries",
+        formats: ["JavaScript", "Electron"],
+        license: "GPL-3.0",
+        ai_use_case: "Cross-platform topical Bible study app built on SWORD modules with tagging and notes."
+      },
+      {
+        name: "darrenrowse-stack",
+        url: "https://github.com/darrenrowse-stack",
+        category: "apps-and-libraries",
+        formats: ["Web"],
+        license: "Various",
+        ai_use_case: "Developer portfolio (darrenrowse.com/pages/projects) and GitHub Bible web experiments."
+      },
+      {
+        name: "jcuenod/awesome-bible-data",
+        url: "https://github.com/jcuenod/awesome-bible-data",
+        category: "meta-catalogs",
+        formats: ["Markdown"],
+        license: "Open",
+        ai_use_case: "Canonical index of open biblical datasets, syntax trees, Second Temple & patristic corpora."
+      },
+      {
+        name: "Biblical Humanities Guidelines",
+        url: "http://biblicalhumanities.org/guidelines/",
+        category: "meta-catalogs",
+        formats: ["Standards"],
+        license: "Open",
+        ai_use_case: "Community standards for CC BY/MIT licensing, NFC Unicode normalization, and XML/JSON."
+      }
+    ];
+
+    const DEVELOPERS = [
+      { name: "Eliran Wong", handle: "eliranwong", url: "https://github.com/eliranwong", focus: "OpenGNT, OpenHebrewBible, UniqueBible, BibleMate AI" },
+      { name: "STEPBible / Tyndale House", handle: "STEPBible", url: "https://github.com/STEPBible", focus: "Cambridge open-data biblical scholarship & BibleEngine" },
+      { name: "Clear Bible", handle: "Clear-Bible", url: "https://github.com/Clear-Bible", focus: "MACULA Greek & Hebrew syntax trees & semantic roles" },
+      { name: "Open Scriptures", handle: "openscriptures", url: "https://github.com/openscriptures", focus: "OSHB (morphhb) & open Strong's dictionaries" },
+      { name: "Sefaria", handle: "Sefaria", url: "https://github.com/Sefaria", focus: "Open-source Jewish text infrastructure & GCS corpus" },
+      { name: "ytssamuel", handle: "ytssamuel", url: "https://github.com/ytssamuel/FHL-MCP-Server", focus: "FHL-MCP-Server (Faith Hope Love Bible MCP Server)" },
+      { name: "Oleksii Trekhleb", handle: "trekhleb", url: "https://github.com/trekhleb", focus: "344k+ Bible cross-references visualization" },
+      { name: "GeiserX", handle: "GeiserX", url: "https://github.com/GeiserX", focus: "Biblical Atlas & biblical-atlas-mcp" },
+      { name: "Ryder Wishart", handle: "ryderwishart", url: "https://github.com/ryderwishart", focus: "ScriptureWorks offline original-language PWA" },
+      { name: "James Cuénod", handle: "jcuenod", url: "https://github.com/jcuenod", focus: "Curator of awesome-bible-data" }
+    ];
+
+    let state = {
+      activeTab: 'catalog',
+      category: 'all',
+      format: 'all',
+      query: '',
+      stack: []
+    };
+
+    try {
+      const savedStack = localStorage.getItem('bible_ai_stack');
+      if (savedStack) state.stack = JSON.parse(savedStack);
+      const savedTheme = localStorage.getItem('bible_ai_theme');
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    } catch (_) {}
+
+    function saveStack() {
+      try {
+        localStorage.setItem('bible_ai_stack', JSON.stringify(state.stack));
+      } catch (_) {}
+      document.getElementById('stackCount').textContent = state.stack.length;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all'
+          ? PROJECTS.length
+          : PROJECTS.filter(p => p.category === cat.id).length;
+        const active = state.category === cat.id;
+        return `<button type="button" data-cat="${cat.id}" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium border transition ${
+          active
+            ? 'bg-indigo-600 text-white border-indigo-600'
+            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-stone-300 dark:border-slate-700 hover:border-indigo-400'
+        }">${cat.label} <span class="opacity-75 ml-1">${count}</span></button>`;
+      }).join('');
+    }
+
+    function getFilteredProjects() {
+      const q = state.query.trim().toLowerCase();
+      return PROJECTS.filter(p => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.format !== 'all' && !p.formats.some(f => f.toLowerCase().includes(state.format.toLowerCase()))) return false;
+        if (!q) return true;
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.ai_use_case.toLowerCase().includes(q) ||
+          p.license.toLowerCase().includes(q) ||
+          p.formats.some(f => f.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function renderProjects() {
+      const list = getFilteredProjects();
+      document.getElementById('resultsCount').textContent = `Showing ${list.length} of ${PROJECTS.length} projects`;
+      const grid = document.getElementById('projectsGrid');
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center border border-dashed border-stone-300 dark:border-slate-700 rounded-2xl text-slate-500 text-sm">No matching projects found. Try clearing your search or format filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const inStack = state.stack.includes(p.name);
+        return `
+          <article class="flex flex-col justify-between p-5 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 break-all">${p.name} ↗</a>
+                <button type="button" data-stack="${p.name}" class="stack-toggle shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                  inStack
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'border-stone-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800'
+                }">${inStack ? 'Saved ✓' : '+ Stack'}</button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${p.ai_use_case}</p>
+            </div>
+            <div class="pt-3 border-t border-stone-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${p.formats.map(f => `<span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px]">${f}</span>`).join('')}
+              </div>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">${p.license}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderDevelopers() {
+      const grid = document.getElementById('developersGrid');
+      grid.innerHTML = DEVELOPERS.map(d => `
+        <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="block p-5 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 transition shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="font-semibold text-base">${d.name}</h3>
+            <span class="font-mono text-xs text-indigo-600 dark:text-indigo-400">@${d.handle} ↗</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${d.focus}</p>
+        </a>
+      `).join('');
+    }
+
+    function renderStackModal() {
+      const listEl = document.getElementById('stackList');
+      const items = PROJECTS.filter(p => state.stack.includes(p.name));
+      if (!items.length) {
+        listEl.innerHTML = `<p class="text-slate-500 text-center py-8">No projects saved yet. Click <strong>+ Stack</strong> on any card to build your exportable shortlist.</p>`;
+        return;
+      }
+      listEl.innerHTML = items.map(p => `
+        <div class="flex items-start justify-between gap-3 p-3 rounded-xl border border-stone-200 dark:border-slate-800">
+          <div class="min-w-0">
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline break-all">${p.name}</a>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.license} · ${p.formats.join(', ')}</p>
+          </div>
+          <button type="button" data-stack="${p.name}" class="stack-toggle text-xs text-rose-600 hover:underline shrink-0">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['catalog', 'patterns', 'developers'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 whitespace-nowrap'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-stone-200/70 dark:text-slate-300 dark:hover:bg-slate-800 whitespace-nowrap';
+      });
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied Markdown stack to clipboard!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied Markdown stack to clipboard!');
+      } catch (_) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event Delegation & Listeners
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('categoryPills').addEventListener('click', e => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderCategories();
+      renderProjects();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      renderProjects();
+    });
+
+    document.getElementById('formatFilter').addEventListener('change', e => {
+      state.format = e.target.value;
+      renderProjects();
+    });
+
+    document.getElementById('resetFilters').addEventListener('click', () => {
+      state.category = 'all';
+      state.format = 'all';
+      state.query = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('formatFilter').value = 'all';
+      renderCategories();
+      renderProjects();
+    });
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.stack-toggle');
+      if (!btn) return;
+      const name = btn.dataset.stack;
+      if (state.stack.includes(name)) {
+        state.stack = state.stack.filter(n => n !== name);
+      } else {
+        state.stack.push(name);
+      }
+      saveStack();
+      renderProjects();
+      renderStackModal();
+    });
+
+    document.getElementById('stackBtn').addEventListener('click', () => {
+      renderStackModal();
+      document.getElementById('stackModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeStackModal').addEventListener('click', () => {
+      document.getElementById('stackModal').classList.add('hidden');
+    });
+
+    document.getElementById('clearStackBtn').addEventListener('click', () => {
+      state.stack = [];
+      saveStack();
+      renderProjects();
+      renderStackModal();
+    });
+
+    document.getElementById('copyMarkdownBtn').addEventListener('click', () => {
+      const items = PROJECTS.filter(p => state.stack.includes(p.name));
+      if (!items.length) return showToast('Save at least one project first.');
+      const md = items.map(p => `- [${p.name}](${p.url}) — ${p.ai_use_case} (${p.license})`).join('\n');
+      copyText(md);
+    });
+
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const items = PROJECTS.filter(p => state.stack.includes(p.name));
+      if (!items.length) return showToast('Save at least one project first.');
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bible-ai-stack.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported bible-ai-stack.json');
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('bible_ai_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    });
+
+    // Init
+    if (document.documentElement.classList.contains('dark')) {
+      document.getElementById('themeIcon').textContent = '☀️';
+    }
+    saveStack();
+    renderCategories();
+    renderProjects();
+    renderDevelopers();
+  </script>
+</body>
+</html>
