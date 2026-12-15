@@ -6,7 +6,10 @@
       "name": "openscriptures/morphhb",
       "url": "https://github.com/openscriptures/morphhb",
       "category": "linguistic-corpora",
-      "formats": ["XML", "JavaScript"],
+      "formats": [
+        "XML",
+        "JavaScript"
+      ],
       "license": "Public Domain / CC BY 4.0",
       "ai_use_case": "Deterministic Hebrew Bible lemma and morphology lookup (WLC)"
     },
@@ -14,7 +17,10 @@
       "name": "eliranwong/OpenGNT",
       "url": "https://github.com/eliranwong/OpenGNT",
       "category": "linguistic-corpora",
-      "formats": ["CSV", "SQLite"],
+      "formats": [
+        "CSV",
+        "SQLite"
+      ],
       "license": "CC BY-SA 4.0",
       "ai_use_case": "Greek NT (NA28/NA27 equivalent) morphology, Strong's, and discourse grounding"
     },
@@ -22,7 +28,10 @@
       "name": "eliranwong/OpenHebrewBible",
       "url": "https://github.com/eliranwong/OpenHebrewBible",
       "category": "linguistic-corpora",
-      "formats": ["TSV", "SQLite"],
+      "formats": [
+        "TSV",
+        "SQLite"
+      ],
       "license": "CC BY-SA 4.0",
       "ai_use_case": "BHS/WLC alignment with ETCBC annotations and multilingual translations including CUV"
     },
@@ -30,7 +39,10 @@
       "name": "eliranwong/BHS-morphology",
       "url": "https://github.com/eliranwong/BHS-morphology",
       "category": "linguistic-corpora",
-      "formats": ["Structured Text", "SQLite"],
+      "formats": [
+        "Structured Text",
+        "SQLite"
+      ],
       "license": "CC BY-SA 4.0",
       "ai_use_case": "BHS / ETCBC Hebrew morphological dictionary lookup"
     },
@@ -38,7 +50,9 @@
       "name": "eliranwong/unabridged-BDB-Hebrew-lexicon",
       "url": "https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon",
       "category": "linguistic-corpora",
-      "formats": ["Structured Data"],
+      "formats": [
+        "Structured Data"
+      ],
       "license": "Open / Public Domain base",
       "ai_use_case": "Unabridged Brown-Driver-Briggs Hebrew lexicon retrieval for RAG/agents"
     },
@@ -46,7 +60,10 @@
       "name": "STEPBible/STEPBible-Data",
       "url": "https://github.com/STEPBible/STEPBible-Data",
       "category": "linguistic-corpora",
-      "formats": ["TSV", "TXT"],
+      "formats": [
+        "TSV",
+        "TXT"
+      ],
       "license": "CC BY 4.0",
       "ai_use_case": "Tyndale House curated lexicons, morphology, textual variants, and TIPNR entities"
     },
@@ -54,7 +71,10 @@
       "name": "Clear-Bible/macula-greek",
       "url": "https://github.com/Clear-Bible/macula-greek",
       "category": "linguistic-corpora",
-      "formats": ["XML", "TSV"],
+      "formats": [
+        "XML",
+        "TSV"
+      ],
       "license": "CC BY 4.0",
       "ai_use_case": "Greek NT syntax trees, UBS semantic domains, and semantic role grounding"
     },
@@ -62,7 +82,10 @@
       "name": "Clear-Bible/macula-hebrew",
       "url": "https://github.com/Clear-Bible/macula-hebrew",
       "category": "linguistic-corpora",
-      "formats": ["XML", "TSV"],
+      "formats": [
+        "XML",
+        "TSV"
+      ],
       "license": "CC BY 4.0",
       "ai_use_case": "Hebrew OT syntax trees, UBS SDBH senses, and participant referent grounding"
     },
@@ -70,7 +93,10 @@
       "name": "Sefaria",
       "url": "https://github.com/Sefaria",
       "category": "jewish-texts",
-      "formats": ["JSON", "TXT"],
+      "formats": [
+        "JSON",
+        "TXT"
+      ],
       "license": "Open / Various per text",
       "ai_use_case": "Tanakh, Talmud, Midrash, and rabbinic commentaries via Sefaria-Export GCS corpus"
     },
@@ -78,15 +104,34 @@
       "name": "mitkin89/Safran",
       "url": "https://github.com/mitkin89/Safran",
       "category": "jewish-texts",
-      "formats": ["Desktop App", "Offline Data"],
-      "license": "Open Source",
-      "ai_use_case": "Offline library for Tanakh, Talmud, Midrash, and German translations"
+      "formats": [
+        "Desktop App",
+        "Offline Data",
+        "Zenodo Datasets"
+      ],
+      "license": "MIT (Code) / Various (Data)",
+      "ai_use_case": "Offline library for Tanakh, Talmud, Midrash, German translations, lexicons, textual apparatus (LXX/Qumran/Hexapla/Peshitta/Masorah), and Zenodo datasets"
+    },
+    {
+      "name": "ETCBC/dss",
+      "url": "https://github.com/ETCBC/dss",
+      "category": "jewish-texts",
+      "formats": [
+        "Text-Fabric",
+        "Python",
+        "Jupyter"
+      ],
+      "license": "CC BY-NC 4.0",
+      "ai_use_case": "Biblical & non-biblical Dead Sea Scrolls transcriptions with morphological parsing in Text-Fabric format for Second Temple grounding"
     },
     {
       "name": "trekhleb/bible-cross-references",
       "url": "https://github.com/trekhleb/bible-cross-references",
       "category": "graphs-and-atlases",
-      "formats": ["TypeScript", "JSON"],
+      "formats": [
+        "TypeScript",
+        "JSON"
+      ],
       "license": "Open Source",
       "ai_use_case": "344,799 Bible cross-references for graph RAG and intertextual visualization"
     },
@@ -94,7 +139,10 @@
       "name": "GeiserX/biblical-atlas",
       "url": "https://github.com/GeiserX/biblical-atlas",
       "category": "graphs-and-atlases",
-      "formats": ["Web", "Structured Data"],
+      "formats": [
+        "Web",
+        "Structured Data"
+      ],
       "license": "Open Source",
       "ai_use_case": "Source-linked biblical geography and historical timeline"
     },
@@ -102,7 +150,9 @@
       "name": "ytssamuel/FHL-MCP-Server",
       "url": "https://github.com/ytssamuel/FHL-MCP-Server",
       "category": "ai-and-mcp",
-      "formats": ["MCP"],
+      "formats": [
+        "MCP"
+      ],
       "license": "Open Source",
       "ai_use_case": "FHL (Faith Hope Love) Bible MCP server for Chinese and multilingual scripture lookup"
     },
@@ -110,7 +160,10 @@
       "name": "GeiserX/biblical-atlas-mcp",
       "url": "https://github.com/GeiserX/biblical-atlas-mcp",
       "category": "ai-and-mcp",
-      "formats": ["Go", "MCP"],
+      "formats": [
+        "Go",
+        "MCP"
+      ],
       "license": "Open Source",
       "ai_use_case": "MCP server with 9 read-only tools for biblical people, places, events, and timelines"
     },
@@ -118,7 +171,10 @@
       "name": "eliranwong/biblemate-agentic-workspace",
       "url": "https://github.com/eliranwong/biblemate-agentic-workspace",
       "category": "ai-and-mcp",
-      "formats": ["Python", "Agent Skills"],
+      "formats": [
+        "Python",
+        "Agent Skills"
+      ],
       "license": "Open Source",
       "ai_use_case": "Agentic workspace integrating UniqueBible data with Claude Code, Cursor, and Gemini"
     },
@@ -126,7 +182,11 @@
       "name": "AdbC99/ai-bible",
       "url": "https://github.com/AdbC99/ai-bible",
       "category": "ai-and-mcp",
-      "formats": ["Node.js", "MCP", "Docker"],
+      "formats": [
+        "Node.js",
+        "MCP",
+        "Docker"
+      ],
       "license": "GPL-3.0",
       "ai_use_case": "MCP server and OpenAI-compatible completions wrapper for local LLMs"
     },
@@ -134,7 +194,9 @@
       "name": "Trevato/bible-mcp",
       "url": "https://github.com/Trevato/bible-mcp",
       "category": "ai-and-mcp",
-      "formats": ["MCP"],
+      "formats": [
+        "MCP"
+      ],
       "license": "Open Source",
       "ai_use_case": "Lightweight MCP server exposing Bible verses and chapters as LLM resources"
     },
@@ -142,15 +204,34 @@
       "name": "OragantiSagar041/RAG_2_Christian_AI_Bot",
       "url": "https://github.com/OragantiSagar041/RAG_2_Christian_AI_Bot",
       "category": "ai-and-mcp",
-      "formats": ["Python", "ChromaDB"],
+      "formats": [
+        "Python",
+        "ChromaDB"
+      ],
       "license": "Open Source",
       "ai_use_case": "Scripture RAG pipeline with post-generation verse verification engine"
+    },
+    {
+      "name": "arvicco/nabu",
+      "url": "https://github.com/arvicco/nabu",
+      "category": "ai-and-mcp",
+      "formats": [
+        "Ruby",
+        "SQLite",
+        "MCP",
+        "JSONL"
+      ],
+      "license": "MIT (Code) / Various per corpus",
+      "ai_use_case": "Local SQLite ancient-text & 15-witness Bible store with a 14-tool read-only MCP server, lemma/fuzzy search, and per-passage license tracking"
     },
     {
       "name": "ryderwishart/scriptureworks",
       "url": "https://github.com/ryderwishart/scriptureworks",
       "category": "apps-and-libraries",
-      "formats": ["Web PWA", "Desktop"],
+      "formats": [
+        "Web PWA",
+        "Desktop"
+      ],
       "license": "MIT",
       "ai_use_case": "Offline-first original-language workbench bundling 19 .spack scholarly datasets"
     },
@@ -158,7 +239,10 @@
       "name": "placek/deepbible",
       "url": "https://github.com/placek/deepbible",
       "category": "apps-and-libraries",
-      "formats": ["PureScript", "PostgreSQL"],
+      "formats": [
+        "PureScript",
+        "PostgreSQL"
+      ],
       "license": "Open Source",
       "ai_use_case": "Multilingual Bible workspace with Markdown annotations and semantic search"
     },
@@ -166,7 +250,9 @@
       "name": "smontlouis/bible-strong",
       "url": "https://github.com/smontlouis/bible-strong",
       "category": "apps-and-libraries",
-      "formats": ["TypeScript"],
+      "formats": [
+        "TypeScript"
+      ],
       "license": "Open Source",
       "ai_use_case": "Cross-platform Bible app with Strong's concordance and lexicons"
     },
@@ -174,7 +260,9 @@
       "name": "machshev/haqor-core",
       "url": "https://github.com/machshev/haqor-core",
       "category": "apps-and-libraries",
-      "formats": ["Rust"],
+      "formats": [
+        "Rust"
+      ],
       "license": "Open Source",
       "ai_use_case": "DB-free Hebrew morphology parser and vendored OSHB/TAHOT glosses"
     },
@@ -182,15 +270,33 @@
       "name": "ezra-bible-app/ezra-bible-app",
       "url": "https://github.com/ezra-bible-app/ezra-bible-app",
       "category": "apps-and-libraries",
-      "formats": ["JavaScript", "Electron"],
+      "formats": [
+        "JavaScript",
+        "Electron"
+      ],
       "license": "GPL-3.0",
       "ai_use_case": "Topical Bible study app with SWORD modules and tagging"
+    },
+    {
+      "name": "akribos-biblestudy/akribos",
+      "url": "https://github.com/akribos-biblestudy/akribos",
+      "category": "apps-and-libraries",
+      "formats": [
+        "TypeScript",
+        "Svelte",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "license": "AGPL-3.0",
+      "ai_use_case": "Self-hosted SvelteKit + PostgreSQL Bible study web app with parallel translations, Strong's numbers, Greek/Hebrew lexicons, morphology, and cross-references"
     },
     {
       "name": "jcuenod/awesome-bible-data",
       "url": "https://github.com/jcuenod/awesome-bible-data",
       "category": "meta-catalogs",
-      "formats": ["Markdown"],
+      "formats": [
+        "Markdown"
+      ],
       "license": "Open",
       "ai_use_case": "Canonical index of open biblical datasets and linguistic corpora"
     },
@@ -198,7 +304,9 @@
       "name": "darrenrowse-stack",
       "url": "https://github.com/darrenrowse-stack",
       "category": "apps-and-libraries",
-      "formats": ["Web"],
+      "formats": [
+        "Web"
+      ],
       "license": "Various",
       "ai_use_case": "Bible web development experiments and projects"
     }
