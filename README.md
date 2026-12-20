@@ -76,6 +76,7 @@ Ready-to-use Model Context Protocol (MCP) servers, agentic workspaces, and verif
 * [**OragantiSagar041/RAG_2_Christian_AI_Bot**](https://github.com/OragantiSagar041/RAG_2_Christian_AI_Bot) — ChromaDB + sentence-transformers scripture RAG pipeline featuring a post-generation **Verse Verification Engine** and intent routing.
 
 * [**arvicco/nabu**](https://github.com/arvicco/nabu) — Local SQLite-backed ingestion store for ancient-text corpora (Ruby) with a 14-tool read-only **MCP server** (`bin/nabu mcp`), 15-witness parallel Bible alignment, Perseus/First1KGreek/ORACC/DDbDP/Sefaria shelves, lemma/fuzzy search, and per-passage license tracking (`MIT` code; `PD`/`CC BY`/`CC BY-SA`/`CC BY-NC-SA` corpora).
+* [**ReMynd**](https://github.com/move37-com/remynd-mcp) — macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default.
 
 ## Open-Source Web Apps, Engines & Developer Libraries
 
