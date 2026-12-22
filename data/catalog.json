@@ -90,6 +90,18 @@
       "ai_use_case": "Hebrew OT syntax trees, UBS SDBH senses, and participant referent grounding"
     },
     {
+      "name": "yangs777/hansam-bible",
+      "url": "https://github.com/yangs777/hansam-bible",
+      "category": "linguistic-corpora",
+      "formats": [
+        "JSON",
+        "JSONL",
+        "TSV"
+      ],
+      "license": "CC BY 4.0 (drafts) / Public Domain (WLC) / CC BY 4.0 (OSHB morphology)",
+      "ai_use_case": "Example of per-verse translation decisions, model proposals and footnotes for evaluating AI-assisted translation"
+    },
+    {
       "name": "Sefaria",
       "url": "https://github.com/Sefaria",
       "category": "jewish-texts",

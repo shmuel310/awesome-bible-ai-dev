@@ -38,6 +38,7 @@ Machine-readable primary texts, morphological tagging, syntax trees, and lexicon
 | [Clear-Bible/macula-hebrew](https://github.com/Clear-Bible/macula-hebrew) | WLC + OSHB morphology + Groves syntax trees + UBS SDBH word senses & semantic roles | XML (LOWFAT/Nodes), TSV | CC BY 4.0 | 
 | [morphgnt/sblgnt](https://github.com/morphgnt/sblgnt) | Morphologically parsed SBL Greek New Testament | Text / Python | CC BY-SA 3.0 | 
 | [unfoldingWord](https://github.com/unfoldingWord) | Open-licensed translation resources, literal/simplified texts, and alignment tools for Bible translators | USFM, JSON, TSV | CC BY-SA 4.0 | 
+| [yangs777/hansam-bible](https://github.com/yangs777/hansam-bible) | Verse-aligned Hebrew (WLC) with AI-assisted draft Korean, English and Spanish translations and per-verse decision notes; specialist review pending | JSON, JSONL, TSV | CC BY 4.0 (drafts) / Public Domain (WLC) / CC BY 4.0 (OSHB morphology) | 
 
 ## Jewish Texts, Rabbinic Literature & Historical Context
 
